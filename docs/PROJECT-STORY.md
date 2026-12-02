@@ -4,6 +4,7 @@ A running, plain-English record of what this project is doing and why. Newest en
 
 | # | Date | Checkpoint |
 |---|---|---|
+| 38 | 2026-12-02 | A disease where the drug is a bait, and nobody has designed the bait |
 | 37 | 2026-11-20 | Two virtual cells exist, and neither answers your question |
 | 36 | 2026-11-20 | The field's next decade is blocked on the number six |
 | 35 | 2026-11-13 | The field is finished with proteins that stick, and stuck on proteins that move |
@@ -41,6 +42,178 @@ A running, plain-English record of what this project is doing and why. Newest en
 | 3 | 2026-10-17 | Submitted, then asked what is actually weak |
 | 2 | 2026-10-17 | The set is built and verified; one click left |
 | 1 | 2026-10-17 | Measuring the mouse instead of guessing it |
+
+---
+
+## 38. 2026-12-02 — A disease where the drug is a bait, and nobody has designed the bait
+
+### Where we are
+
+You asked how to pick a specific disease and solve its bottleneck by designing a protein, in
+a way others are not doing. I wrote down a filter first, then ran candidates through it. Most
+died on one filter: the Baker lab got there first. One survived everything, and it is
+unexpected — an autoimmune skin disease where the therapy is already in the clinic, is already
+failing, and the thing that failed is a protein nobody has ever designed.
+
+### What this project is for
+
+Narrowing from "research the field" to "build one thing for one disease." This checkpoint is
+the selection method and its result, with the evidence for each rejection and the three facts
+that could sink the winner.
+
+### Why this step
+
+Because disease choice is the decision that determines everything after it, and the obvious
+choices are already taken. Writing the filter down before looking at candidates is what stops
+us picking the interesting one instead of the open one.
+
+### What we actually did
+
+**Wrote the filter.** Six questions, applied in order:
+
+1. Is the bottleneck really the protein — not delivery, manufacturing, or unknown biology?
+2. Is there a structure to design against?
+3. Is specificity the hard part, with a near-identical thing we must not hit?
+4. Is it already occupied by the Baker lab or a funded company?
+5. Is there published clinical evidence that it is failing?
+6. Can the first useful output be computational, given we have no lab?
+
+**Ran the candidates.** Most died on filter 4, and the pattern is worth seeing:
+
+| candidate | why it died |
+|---|---|
+| Snakebite antivenom | Baker lab, *Nature* 2025, **~226 citations** |
+| Neoantigen pMHC binders — our own challenge 5 | Baker lab, *Science* 2025, ~114 citations, plus a funded Cancer Grand Challenges programme |
+| Claudin 18.2 gastric cancer | A drug is approved; the commercial field is full |
+| Solid-tumour CAR-T targets | Four bottlenecks at once. A better binder fixes one of them |
+
+### How it works — the one that survived
+
+Here is the idea, and it is the most precise therapy anyone has attempted.
+
+A normal CAR-T is a guided missile: you give a T cell a grappling hook for a marker, and it
+kills every cell carrying that marker. The problem, always, is that healthy cells carry it
+too.
+
+A **CAAR** turns this inside out. Instead of giving the T cell a hook, you give it **bait**.
+The bait is the very protein the patient's immune system has wrongly decided to attack. Only
+the rogue B cells — the ones whose receptors are shaped to grab that protein — take the bait,
+and those are the ones that get killed. Everything else is untouched. It is not a missile; it
+is a lure that only one fish will bite.
+
+The disease is **pemphigus vulgaris**. The patient's antibodies attack **desmoglein-3**, the
+protein that glues skin and mouth-lining cells to one another. Without that glue the layers
+come apart and the patient blisters. One well-defined culprit protein — rare among autoimmune
+diseases, and the reason this was the first CAAR tried.
+
+**And it is not working.** In the Phase 1 trial, the anti-desmoglein antibody levels **rose in
+3 patients, stayed flat in 5, and fell in 1**. Safe, but it did not clear the thing it was
+built to clear.
+
+**One documented reason is the bait.** Desmoglein-3 has five segments, EC1 to EC5. The bait
+displays EC1 to EC4, because those are the parts that cause disease. But the authors list
+among their own limitations that **EC5 is immunodominant** — the largest part of the patient's
+antibody response is aimed at the one segment the bait deliberately leaves out. The lure is
+missing the piece most of the fish are looking at.
+
+**And the field is retreating from precision.** The company behind it has moved its pipeline
+to a CD19 CAR-T that deletes *every* B cell in the body — and has run that blunt therapy as a
+substudy inside the pemphigus trial itself, against its own precise one.
+
+That is the finding: **the most selective immunotherapy ever designed is losing to the
+sledgehammer, and part of the reason is that nobody ever designed the bait.** Every CAAR bait
+in clinical use is a piece of natural protein, used as-is.
+
+### The diagram
+
+```mermaid
+flowchart TD
+    A[Normal CAR-T:<br/>a hook for a marker] -->|healthy cells<br/>carry it too| B[On-target<br/>off-tumour harm]
+    C[CAAR: bait instead<br/>of a hook] -->|only the rogue clone<br/>bites| D[In principle:<br/>perfect precision]
+    D --> E[Phase 1 reality:<br/>titres up in 3, flat in 5,<br/>down in 1]
+    E --> F[Known cause:<br/>the bait omits EC5,<br/>where most antibodies aim]
+    F --> G[Sponsor pivots to<br/>deleting every B cell]
+    F --> H[The opening:<br/>design the bait<br/>instead of borrowing it]
+    style E fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style H fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+*Red is the clinical result. Blue is what nobody has tried.*
+
+### Why this is the disruptive version
+
+A designed bait could do three things the natural protein cannot:
+
+- **Show only the parts that matter** — carry the disease-causing epitopes and leave out
+  decoys like EC5, which is exactly the limitation its own authors wrote down.
+- **Show several at once**, so it catches the whole pathogenic response rather than whichever
+  fraction one natural domain happens to cover.
+- **Be counter-selected from the first step** against the healthy antibody repertoire, instead
+  of being built and then checked.
+
+That last one is the thread through everything we have researched. Two weeks ago: specificity
+is checked pairwise and the cost grows as the square. Last week: nobody has ever measured what
+a designed protein touches inside a cell, so there is no answer key.
+
+**Here there might be one.** What this bait must avoid binding is not the whole proteome — it
+is the human antibody repertoire, and that has been sequenced in enormous quantity and
+published. For once, the thing to counter-select against can be enumerated.
+
+I want to be careful with that sentence. It is the most attractive claim in this checkpoint
+and it is the one I have **not checked at all**.
+
+### What you have now
+
+- [`docs/RESEARCH-LANDSCAPE.md`](RESEARCH-LANDSCAPE.md) — now 1,485 lines, with a new
+  **section 14**: the filter, the rejection table with citation counts, the CAAR case with its
+  clinical numbers, and the list of ways it dies.
+
+No code. This is a selection decision and its evidence.
+
+### Decisions made, and why
+
+| Chose | Chose against | Why |
+|---|---|---|
+| Wrote the filter before looking at candidates | Picking the most interesting disease | Otherwise we pick the exciting one, not the open one |
+| Ruled out our own challenge 5 domain (pMHC) | Building on work we already know | Baker published it in *Science* with 114 citations. Sunk cost is not a reason |
+| An autoimmune disease over cancer | Oncology | In cancer the bottleneck is four things at once. Here it is one protein |
+| Led with the fact that could sink it | A clean recommendation | The clinical numbers come from a trade publication, not the primary paper |
+
+### Jargon decoder
+
+- **Autoantibody** — an antibody that attacks the patient's own body by mistake.
+- **CAR-T** — a patient's T cells, re-engineered to recognise and kill something chosen.
+- **CAAR** — the inverted version: the T cell carries the target protein as bait, and kills
+  only the B cells that grab it.
+- **Desmoglein-3** — the adhesion protein holding skin and mouth-lining cells together. The
+  thing attacked in pemphigus vulgaris.
+- **Epitope** — the specific small patch of a protein that an antibody actually grips.
+- **Immunodominant** — the patch most of the immune response happens to aim at, which is not
+  necessarily the patch that causes the damage.
+- **Counter-selection** — designing *against* binding something, as deliberately as you design
+  for binding the target.
+- **Repertoire** — the full set of antibody shapes a person's immune system can make.
+- **Orphan disease** — rare enough to get a faster, cheaper regulatory path.
+
+### What is next, and what could go wrong
+
+Three checks, cheap, in order. None is done.
+
+1. **Verify the Phase 1 numbers against the primary publication.** "Up in 3, flat in 5, down
+   in 1" is from a trade publication. It is the load-bearing fact of this whole section, and
+   if it is wrong the thesis weakens badly.
+2. **Check whether the repertoire counter-selection idea is real.** How large are the public
+   antibody-sequence databases, can those sequences be modelled structurally at scale, and is
+   predicting which of them binds a bait any more tractable than the specificity problem we
+   already showed is unsolved? **It may be the same unsolved problem wearing a different hat.**
+3. **Check whether desmoglein-3 is designable at all.** Cadherin domains need calcium and may
+   be bad material to redesign.
+
+Honest risks beyond those. Pemphigus is rare, so the reach is small even if it works — though
+the same logic extends to myasthenia gravis and NMDAR encephalitis, neither of which I
+researched. And there is an awkward question at the heart of it: a bait is a protein built
+deliberately to be recognised by the immune system, so asking whether it is *immunogenic* is
+not a footnote. I have not looked at that at all.
 
 ---
 

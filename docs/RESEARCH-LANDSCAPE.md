@@ -1355,3 +1355,131 @@ This cuts both ways and the honest reading matters:
 - The false-positive arithmetic has not been worked: screening one design against 10,000 human
   proteins at even a 1% false-positive rate yields 100 spurious off-targets, which may make the
   output useless. **This single calculation could kill the idea and has not been done.**
+
+---
+
+## 14. Eighth pass — choosing a disease, and the one that survives the filter
+
+Sections 11–13 found gaps in the field's *methods*. This pass asks a different question: pick a
+**disease**, and solve its bottleneck by designing a protein, in a way nobody else is doing.
+The method matters as much as the answer, so the filter is written down first.
+
+### 14.1 The filter
+
+Six questions, in this order. A candidate has to pass all six.
+
+1. **Is the bottleneck actually a protein-design problem?** Not delivery, not manufacturing,
+   not unknown biology. If three things are broken, fixing the protein changes nothing.
+2. **Is there a structure to design against?** No structure, no design.
+3. **Is the specificity requirement absolute, and is there a near-identical thing we must
+   not hit?** This is what makes it hard, and it is what this project has spent six weeks
+   studying.
+4. **Is it already occupied by the Baker lab or a well-funded company?** Three times in a
+   month a direction we picked was already in print. This filter is now non-negotiable.
+5. **Is there published clinical evidence that it is failing?** Solving a documented failure
+   beats solving a hypothetical one.
+6. **Can a computational deliverable stand alone?** We have no laboratory. If the first
+   useful output requires a wet lab, it is not our project.
+
+### 14.2 Applying it — what gets ruled out, and why
+
+| candidate | verdict | **[reported]** |
+|---|---|---|
+| **Snakebite envenoming** | **Out on #4.** Torres et al., *Nature* 2025, "De novo designed proteins neutralize lethal snake venom toxins", **~226 citations**. Baker lab. Plus DTU's Odin-Multi on three-finger toxins (§8). The best group in the field got there first | high confidence |
+| **pMHC neoantigens** (our challenge 5) | **Out on #4.** Liu et al., *Science* 2025, "Design of high-specificity binders for peptide–MHC-I complexes", ~114 citations, specific binders for 11 pMHCs, and it is a funded Cancer Grand Challenges programme | high confidence |
+| **Claudin 18.2, gastric cancer** | **Out on #4.** Zolbetuximab approved; an ADC prolonged overall survival; crowded commercially. Elevation Oncology terminated EO-3021, which shows difficulty but also that money is already there | medium |
+| **Solid-tumour CAR-T targets** (HER2, CAIX, mesothelin) | **Out on #1.** The literature lists antigen specificity *and* trafficking *and* the immunosuppressive microenvironment *and* antigen heterogeneity. Four bottlenecks; a better binder fixes one | high |
+| **CAAR-T bait design** for autoantibody-driven autoimmune disease | **Passes all six.** See below | — |
+
+### 14.3 The one that survives: the bait in a CAAR
+
+**The idea is the most specific therapy anyone has attempted.** A normal CAR-T displays a
+binder and kills whatever carries the matching antigen. A **CAAR** — chimeric *autoantibody*
+receptor — inverts it: the T cell displays **the autoantigen itself as bait**, and kills only
+the B cells whose receptor binds that bait. In principle it removes exactly the clone causing
+the disease and leaves the rest of the immune system untouched.
+
+The lead example is **pemphigus vulgaris**, where autoantibodies against **desmoglein-3
+(DSG3)** break the adhesion between skin and mucosal cells and the patient blisters. One
+autoantigen, well defined. DSG3-CAART displays DSG3 domains **EC1–EC4** as the bait.
+
+**And it is not working.** **[reported, from a secondary source — flagged]** In the Phase 1
+trial, anti-DSG3 antibody levels **rose in 3 participants, were stable in 5, and fell in 1**
+through month 3. It was safe. It did not clear the autoantibody.
+
+**One documented reason is the bait itself. [reported, from the preclinical paper]** The
+authors list among their limitations "**DSG3 EC5 immunodominance (a nonpathogenic epitope not
+targeted by DSG3<sub>EC1–4</sub> CAAR)**". In plain terms: the biggest part of the patient's
+antibody response is aimed at a piece of DSG3 that the bait deliberately leaves out, because
+that piece is not the one causing disease. The bait therefore ignores most of the response
+while trying to catch the part that matters.
+
+**And the field is retreating from precision.** **[verified from the sponsor's own materials
+and trial listings]** Cabaletta's pipeline has moved to **CABA-201**, a CD19 CAR-T that
+deletes *every* B cell, across myasthenia gravis, myositis and lupus — and it was added as a
+substudy *inside the pemphigus trial itself* (NCT04422912, RESET-PV). The company that built
+the precise therapy is now running the blunt one against its own precise one.
+
+That is the shape of a real, current, documented failure: **the most selective immunotherapy
+ever designed is losing to the sledgehammer, and at least part of the reason is that nobody
+designed the bait.**
+
+### 14.4 Why this passes the filter where the others did not
+
+1. **The bottleneck is the protein.** The cells work, the manufacturing works, the trial ran
+   and was safe. What failed was which epitopes the bait presents and which B cells it catches.
+2. **Structures exist.** DSG3 is a cadherin with solved structures and well-mapped domains.
+3. **Specificity is the entire therapy.** Catch too few clones and the disease continues;
+   catch the wrong ones and you delete healthy immunity. There is no affinity knob that fixes
+   this — only the right epitope set.
+4. **It is not crowded by protein designers.** Searching for de novo design applied to CAAR
+   baits returned nothing. The baits in clinical use are **natural autoantigen fragments used
+   as reagents** — nobody has designed one.
+5. **The failure is published**, in a registered trial with a sponsor pivoting away from it.
+6. **The first deliverable is computational.** See below.
+
+### 14.5 The disruptive part, and how it connects to everything in §12–13
+
+Every CAAR bait in existence is a piece of the natural autoantigen. The design question
+nobody is asking: **what if the bait were designed rather than borrowed?**
+
+A designed bait could, in principle:
+
+- **present only the pathogenic epitopes** and omit immunodominant decoys like DSG3 EC5,
+  which is precisely the limitation its own authors named;
+- **display several pathogenic epitopes at once**, to catch the whole pathogenic repertoire
+  rather than the fraction one domain happens to cover;
+- be **counter-selected against the healthy antibody repertoire from the first step**, instead
+  of being built and then tested for off-target activity.
+
+That last point is the thread running through this entire dossier. §12 found that
+specificity is verified pairwise and the cost is quadratic. §13 found that nobody has ever
+measured what a designed protein touches inside a cell, so there is no answer key.
+
+**Here the answer key exists.** The thing a CAAR bait must avoid binding is not the whole
+proteome — it is the **human antibody repertoire**, and that repertoire has been sequenced in
+enormous quantity and published. Counter-selection has a target set that can actually be
+enumerated. **[unverified — see 14.6]**
+
+### 14.6 What was NOT done, and the ways this dies
+
+- **The Phase 1 numbers are from a secondary source.** "Rose in 3, stable in 5, fell in 1"
+  comes from a trade publication, not the primary report. **This must be checked against the
+  primary publication before the thesis rests on it**, and it is the single load-bearing fact
+  in this section.
+- **I have not read the DSG3-CAART preclinical paper in full** — only the passages search
+  returned, including the EC5 limitation quote.
+- **I have not verified that the antibody-repertoire counter-selection idea is feasible.** I
+  have not checked the size of public repertoire databases, whether BCR sequences can be
+  modelled structurally at scale, or whether predicting which BCRs bind a bait is any more
+  tractable than the specificity problem §12 says is unsolved. **It is plausibly the same
+  unsolved problem wearing a different hat.**
+- **I have not checked whether DSG3's ectodomain is designable.** Cadherin domains are
+  calcium-dependent and may be poor scaffolds for redesign.
+- **Pemphigus vulgaris is rare.** Good for an orphan regulatory path, limited in reach. The
+  same bait logic extends to myasthenia gravis (MuSK, AChR) and NMDAR encephalitis, which was
+  not researched here.
+- **No competitive search on academic groups** working on CAAR bait engineering who have not
+  published — five searches found nothing, which is weak evidence.
+- Nothing here addresses whether a designed bait would be **immunogenic**, which for a protein
+  deliberately built to be recognised by B cells is not a trivial question.
